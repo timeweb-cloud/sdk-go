@@ -9,8 +9,6 @@ Name | Type | Description | Notes
 **K8sVersion** | **string** | Версия Kubernetes | 
 **AvailabilityZone** | Pointer to **string** | Зона доступности | [optional] 
 **NetworkDriver** | **string** | Тип используемого сетевого драйвера в кластере | 
-**IsIngress** | Pointer to **bool** | Логическое значение, которое показывает, использовать ли Ingress в кластере | [optional] 
-**IsK8sDashboard** | Pointer to **bool** | Логическое значение, которое показывает, использовать ли Kubernetes Dashboard в кластере | [optional] 
 **PresetId** | Pointer to **int32** | ID тарифа мастер-ноды. Нельзя передавать вместе с &#x60;configuration&#x60; | [optional] 
 **Configuration** | Pointer to [**ClusterInConfiguration**](ClusterInConfiguration.md) |  | [optional] 
 **MasterNodesCount** | Pointer to **int32** | Количество мастер нод | [optional] 
@@ -149,56 +147,6 @@ and a boolean to check if the value has been set.
 
 SetNetworkDriver sets NetworkDriver field to given value.
 
-
-### GetIsIngress
-
-`func (o *ClusterIn) GetIsIngress() bool`
-
-GetIsIngress returns the IsIngress field if non-nil, zero value otherwise.
-
-### GetIsIngressOk
-
-`func (o *ClusterIn) GetIsIngressOk() (*bool, bool)`
-
-GetIsIngressOk returns a tuple with the IsIngress field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetIsIngress
-
-`func (o *ClusterIn) SetIsIngress(v bool)`
-
-SetIsIngress sets IsIngress field to given value.
-
-### HasIsIngress
-
-`func (o *ClusterIn) HasIsIngress() bool`
-
-HasIsIngress returns a boolean if a field has been set.
-
-### GetIsK8sDashboard
-
-`func (o *ClusterIn) GetIsK8sDashboard() bool`
-
-GetIsK8sDashboard returns the IsK8sDashboard field if non-nil, zero value otherwise.
-
-### GetIsK8sDashboardOk
-
-`func (o *ClusterIn) GetIsK8sDashboardOk() (*bool, bool)`
-
-GetIsK8sDashboardOk returns a tuple with the IsK8sDashboard field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetIsK8sDashboard
-
-`func (o *ClusterIn) SetIsK8sDashboard(v bool)`
-
-SetIsK8sDashboard sets IsK8sDashboard field to given value.
-
-### HasIsK8sDashboard
-
-`func (o *ClusterIn) HasIsK8sDashboard() bool`
-
-HasIsK8sDashboard returns a boolean if a field has been set.
 
 ### GetPresetId
 

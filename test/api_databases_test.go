@@ -460,20 +460,6 @@ func Test_openapi_DatabasesAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test DatabasesAPIService RestoreDatabaseFromS3Backup", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var dbId int32
-		var backupId string
-
-		httpRes, err := apiClient.DatabasesAPI.RestoreDatabaseFromS3Backup(context.Background(), dbId, backupId).Execute()
-
-		require.Nil(t, err)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test DatabasesAPIService UpdateDatabaseAutoBackupsSettings", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

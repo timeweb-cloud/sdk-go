@@ -16,7 +16,6 @@ Method | HTTP request | Description
 [**GetClusterNodeGroups**](KubernetesAPI.md#GetClusterNodeGroups) | **Get** /api/v1/k8s/clusters/{cluster_id}/groups | Получение групп нод кластера
 [**GetClusterNodes**](KubernetesAPI.md#GetClusterNodes) | **Get** /api/v1/k8s/clusters/{cluster_id}/nodes | Получение списка нод
 [**GetClusterNodesFromGroup**](KubernetesAPI.md#GetClusterNodesFromGroup) | **Get** /api/v1/k8s/clusters/{cluster_id}/groups/{group_id}/nodes | Получение списка нод, принадлежащих группе
-[**GetClusterResources**](KubernetesAPI.md#GetClusterResources) | **Get** /api/v1/k8s/clusters/{cluster_id}/resources | Получение ресурсов кластера
 [**GetClusters**](KubernetesAPI.md#GetClusters) | **Get** /api/v1/k8s/clusters | Получение списка кластеров
 [**GetK8SNetworkDrivers**](KubernetesAPI.md#GetK8SNetworkDrivers) | **Get** /api/v1/k8s/network-drivers | Получение списка сетевых драйверов k8s
 [**GetK8SVersions**](KubernetesAPI.md#GetK8SVersions) | **Get** /api/v1/k8s/k8s-versions | Получение списка версий k8s
@@ -872,76 +871,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**NodesResponse**](NodesResponse.md)
-
-### Authorization
-
-[Bearer](../README.md#Bearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetClusterResources
-
-> ResourcesResponse GetClusterResources(ctx, clusterId).Execute()
-
-Получение ресурсов кластера
-
-
-
-### Example
-
-```go
-package main
-
-import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
-)
-
-func main() {
-    clusterId := int32(56) // int32 | ID кластера
-
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.KubernetesAPI.GetClusterResources(context.Background(), clusterId).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `KubernetesAPI.GetClusterResources``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `GetClusterResources`: ResourcesResponse
-    fmt.Fprintf(os.Stdout, "Response from `KubernetesAPI.GetClusterResources`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**clusterId** | **int32** | ID кластера | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetClusterResourcesRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-### Return type
-
-[**ResourcesResponse**](ResourcesResponse.md)
 
 ### Authorization
 

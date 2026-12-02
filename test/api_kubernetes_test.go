@@ -190,20 +190,6 @@ func Test_openapi_KubernetesAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test KubernetesAPIService GetClusterResources", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var clusterId int32
-
-		resp, httpRes, err := apiClient.KubernetesAPI.GetClusterResources(context.Background(), clusterId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test KubernetesAPIService GetClusters", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

@@ -773,12 +773,10 @@ docs/ResetAiSolutionChat200Response.md
 docs/Resource.md
 docs/ResourceTransfer.md
 docs/ResourceType.md
-docs/Resources.md
 docs/ResourcesListResult.md
 docs/ResourcesReadParams.md
 docs/ResourcesReadResult.md
 docs/ResourcesReadResultContentsInner.md
-docs/ResourcesResponse.md
 docs/RestorePoint.md
 docs/RetrievalMode.md
 docs/RetrievalModeRef.md
@@ -1690,12 +1688,10 @@ model_reset_ai_solution_chat_200_response.go
 model_resource.go
 model_resource_transfer.go
 model_resource_type.go
-model_resources.go
 model_resources_list_result.go
 model_resources_read_params.go
 model_resources_read_result.go
 model_resources_read_result_contents_inner.go
-model_resources_response.go
 model_restore_point.go
 model_retrieval_mode.go
 model_retrieval_mode_ref.go

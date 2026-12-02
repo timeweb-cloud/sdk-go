@@ -30,12 +30,6 @@ type ClusterIn struct {
 	AvailabilityZone *string `json:"availability_zone,omitempty"`
 	// Тип используемого сетевого драйвера в кластере
 	NetworkDriver string `json:"network_driver"`
-	// Логическое значение, которое показывает, использовать ли Ingress в кластере
-	// Deprecated
-	IsIngress *bool `json:"is_ingress,omitempty"`
-	// Логическое значение, которое показывает, использовать ли Kubernetes Dashboard в кластере
-	// Deprecated
-	IsK8sDashboard *bool `json:"is_k8s_dashboard,omitempty"`
 	// ID тарифа мастер-ноды. Нельзя передавать вместе с `configuration`
 	PresetId *int32 `json:"preset_id,omitempty"`
 	Configuration *ClusterInConfiguration `json:"configuration,omitempty"`
@@ -206,76 +200,6 @@ func (o *ClusterIn) GetNetworkDriverOk() (*string, bool) {
 // SetNetworkDriver sets field value
 func (o *ClusterIn) SetNetworkDriver(v string) {
 	o.NetworkDriver = v
-}
-
-// GetIsIngress returns the IsIngress field value if set, zero value otherwise.
-// Deprecated
-func (o *ClusterIn) GetIsIngress() bool {
-	if o == nil || IsNil(o.IsIngress) {
-		var ret bool
-		return ret
-	}
-	return *o.IsIngress
-}
-
-// GetIsIngressOk returns a tuple with the IsIngress field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// Deprecated
-func (o *ClusterIn) GetIsIngressOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsIngress) {
-		return nil, false
-	}
-	return o.IsIngress, true
-}
-
-// HasIsIngress returns a boolean if a field has been set.
-func (o *ClusterIn) HasIsIngress() bool {
-	if o != nil && !IsNil(o.IsIngress) {
-		return true
-	}
-
-	return false
-}
-
-// SetIsIngress gets a reference to the given bool and assigns it to the IsIngress field.
-// Deprecated
-func (o *ClusterIn) SetIsIngress(v bool) {
-	o.IsIngress = &v
-}
-
-// GetIsK8sDashboard returns the IsK8sDashboard field value if set, zero value otherwise.
-// Deprecated
-func (o *ClusterIn) GetIsK8sDashboard() bool {
-	if o == nil || IsNil(o.IsK8sDashboard) {
-		var ret bool
-		return ret
-	}
-	return *o.IsK8sDashboard
-}
-
-// GetIsK8sDashboardOk returns a tuple with the IsK8sDashboard field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// Deprecated
-func (o *ClusterIn) GetIsK8sDashboardOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsK8sDashboard) {
-		return nil, false
-	}
-	return o.IsK8sDashboard, true
-}
-
-// HasIsK8sDashboard returns a boolean if a field has been set.
-func (o *ClusterIn) HasIsK8sDashboard() bool {
-	if o != nil && !IsNil(o.IsK8sDashboard) {
-		return true
-	}
-
-	return false
-}
-
-// SetIsK8sDashboard gets a reference to the given bool and assigns it to the IsK8sDashboard field.
-// Deprecated
-func (o *ClusterIn) SetIsK8sDashboard(v bool) {
-	o.IsK8sDashboard = &v
 }
 
 // GetPresetId returns the PresetId field value if set, zero value otherwise.
@@ -585,12 +509,6 @@ func (o ClusterIn) ToMap() (map[string]interface{}, error) {
 		toSerialize["availability_zone"] = o.AvailabilityZone
 	}
 	toSerialize["network_driver"] = o.NetworkDriver
-	if !IsNil(o.IsIngress) {
-		toSerialize["is_ingress"] = o.IsIngress
-	}
-	if !IsNil(o.IsK8sDashboard) {
-		toSerialize["is_k8s_dashboard"] = o.IsK8sDashboard
-	}
 	if !IsNil(o.PresetId) {
 		toSerialize["preset_id"] = o.PresetId
 	}

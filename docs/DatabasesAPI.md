@@ -36,7 +36,6 @@ Method | HTTP request | Description
 [**GetDatabasesPresets**](DatabasesAPI.md#GetDatabasesPresets) | **Get** /api/v2/presets/dbs | Получение списка тарифов для баз данных
 [**PerformDatabaseClusterAction**](DatabasesAPI.md#PerformDatabaseClusterAction) | **Post** /api/v1/databases/{db_cluster_id}/action | Выполнение действия над кластером базы данных
 [**RestoreDatabaseFromBackup**](DatabasesAPI.md#RestoreDatabaseFromBackup) | **Put** /api/v1/dbs/{db_id}/backups/{backup_id} | Восстановление базы данных из бэкапа
-[**RestoreDatabaseFromS3Backup**](DatabasesAPI.md#RestoreDatabaseFromS3Backup) | **Post** /api/v2/databases/{db_id}/backups/{backup_id}/restore | Восстановление базы данных из S3-бэкапа
 [**UpdateDatabaseAutoBackupsSettings**](DatabasesAPI.md#UpdateDatabaseAutoBackupsSettings) | **Patch** /api/v1/dbs/{db_id}/auto-backups | Изменение настроек автобэкапов базы данных
 [**UpdateDatabaseBackup**](DatabasesAPI.md#UpdateDatabaseBackup) | **Patch** /api/v1/dbs/{db_id}/backups/{backup_id} | Изменение комментария к бэкапу базы данных
 [**UpdateDatabaseCluster**](DatabasesAPI.md#UpdateDatabaseCluster) | **Patch** /api/v1/databases/{db_cluster_id} | Изменение кластера базы данных
@@ -2268,77 +2267,6 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiRestoreDatabaseFromBackupRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-### Return type
-
- (empty response body)
-
-### Authorization
-
-[Bearer](../README.md#Bearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## RestoreDatabaseFromS3Backup
-
-> RestoreDatabaseFromS3Backup(ctx, dbId, backupId).Execute()
-
-Восстановление базы данных из S3-бэкапа
-
-
-
-### Example
-
-```go
-package main
-
-import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
-)
-
-func main() {
-    dbId := int32(56) // int32 | ID базы данных
-    backupId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | ID резервной копии в формате UUID
-
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    r, err := apiClient.DatabasesAPI.RestoreDatabaseFromS3Backup(context.Background(), dbId, backupId).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `DatabasesAPI.RestoreDatabaseFromS3Backup``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**dbId** | **int32** | ID базы данных | 
-**backupId** | **string** | ID резервной копии в формате UUID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiRestoreDatabaseFromS3BackupRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
