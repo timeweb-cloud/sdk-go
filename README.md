@@ -417,7 +417,10 @@ Class | Method | HTTP request | Description
 *ContainerRegistryAPI* | [**GetRegistry**](docs/ContainerRegistryAPI.md#getregistry) | **Get** /api/v1/container-registry/{registry_id} | Получение информации о реестре
 *ContainerRegistryAPI* | [**GetRegistryPresets**](docs/ContainerRegistryAPI.md#getregistrypresets) | **Get** /api/v1/container-registry/presets | Получение списка тарифов
 *ContainerRegistryAPI* | [**GetRegistryRepositories**](docs/ContainerRegistryAPI.md#getregistryrepositories) | **Get** /api/v1/container-registry/{registry_id}/repositories | Получение списка репозиториев
+*ContainerRegistryAPI* | [**GetRegistryRepositoriesTags**](docs/ContainerRegistryAPI.md#getregistryrepositoriestags) | **Get** /api/v1/container-registry/{registry_id}/repositories/tags | Получение списка репозиториев и их тегов
+*ContainerRegistryAPI* | [**GetRegistryRetentionRules**](docs/ContainerRegistryAPI.md#getregistryretentionrules) | **Get** /api/v1/container-registry/{registry_id}/retention-rules | Получение правил политики удаления образов
 *ContainerRegistryAPI* | [**UpdateRegistry**](docs/ContainerRegistryAPI.md#updateregistry) | **Patch** /api/v1/container-registry/{registry_id} | Обновление информации о реестре
+*ContainerRegistryAPI* | [**UpdateRegistryRetentionRules**](docs/ContainerRegistryAPI.md#updateregistryretentionrules) | **Put** /api/v1/container-registry/{registry_id}/retention-rules | Сохранение правил политики удаления образов
 *DatabasesAPI* | [**CreateDatabaseBackup**](docs/DatabasesAPI.md#createdatabasebackup) | **Post** /api/v1/dbs/{db_id}/backups | Создание бэкапа базы данных
 *DatabasesAPI* | [**CreateDatabaseBackupDownloadUrl**](docs/DatabasesAPI.md#createdatabasebackupdownloadurl) | **Post** /api/v1/dbs/{db_id}/backups/{backup_id}/download-url | Получение ссылки для скачивания бэкапа базы данных
 *DatabasesAPI* | [**CreateDatabaseCluster**](docs/DatabasesAPI.md#createdatabasecluster) | **Post** /api/v1/databases | Создание кластера базы данных
@@ -939,6 +942,7 @@ Class | Method | HTTP request | Description
  - [ConnectTelegram](docs/ConnectTelegram.md)
  - [ContainerRegistryPresetsInner](docs/ContainerRegistryPresetsInner.md)
  - [ContainerRegistryRepositoriesInner](docs/ContainerRegistryRepositoriesInner.md)
+ - [ContainerRegistryRepositoriesTagsInner](docs/ContainerRegistryRepositoriesTagsInner.md)
  - [CreateAdmin](docs/CreateAdmin.md)
  - [CreateAgent](docs/CreateAgent.md)
  - [CreateAgent201Response](docs/CreateAgent201Response.md)
@@ -1445,6 +1449,7 @@ Class | Method | HTTP request | Description
  - [Replica](docs/Replica.md)
  - [ReplicaDisk](docs/ReplicaDisk.md)
  - [RepositoriesResponse](docs/RepositoriesResponse.md)
+ - [RepositoriesTagsResponse](docs/RepositoriesTagsResponse.md)
  - [Repository](docs/Repository.md)
  - [ResetAiSolutionChat](docs/ResetAiSolutionChat.md)
  - [ResetAiSolutionChat200Response](docs/ResetAiSolutionChat200Response.md)
@@ -1456,6 +1461,11 @@ Class | Method | HTTP request | Description
  - [ResourcesReadResult](docs/ResourcesReadResult.md)
  - [ResourcesReadResultContentsInner](docs/ResourcesReadResultContentsInner.md)
  - [RestorePoint](docs/RestorePoint.md)
+ - [RetentionRuleIn](docs/RetentionRuleIn.md)
+ - [RetentionRuleOut](docs/RetentionRuleOut.md)
+ - [RetentionRulePeriod](docs/RetentionRulePeriod.md)
+ - [RetentionRulesListResponse](docs/RetentionRulesListResponse.md)
+ - [RetentionRulesResponse](docs/RetentionRulesResponse.md)
  - [RetrievalMode](docs/RetrievalMode.md)
  - [RetrievalModeRef](docs/RetrievalModeRef.md)
  - [RouterEdit](docs/RouterEdit.md)
@@ -1611,6 +1621,7 @@ Class | Method | HTTP request | Description
  - [UpdateNotificationSettingsRequestSettingsInnerChannels](docs/UpdateNotificationSettingsRequestSettingsInnerChannels.md)
  - [UpdatePerson](docs/UpdatePerson.md)
  - [UpdateProject](docs/UpdateProject.md)
+ - [UpdateRetentionRulesIn](docs/UpdateRetentionRulesIn.md)
  - [UpdateRule](docs/UpdateRule.md)
  - [UpdateS3Backup](docs/UpdateS3Backup.md)
  - [UpdateServer](docs/UpdateServer.md)

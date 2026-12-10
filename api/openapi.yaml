@@ -19246,6 +19246,515 @@ paths:
           \t\tScanner s = new Scanner(responseStream).useDelimiter(\"\\\\A\");\n\t\
           \tString response = s.hasNext() ? s.next() : \"\";\n\t\tSystem.out.println(response);\n\
           \t}\n}\n"
+  /api/v1/container-registry/{registry_id}/repositories/tags:
+    get:
+      description: "Чтобы получить облегчённый список репозиториев и имён их тегов\
+        \ без метаданных манифестов, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/repositories/tags`."
+      operationId: getRegistryRepositoriesTags
+      parameters:
+      - description: ID реестра контейнеров
+        explode: false
+        in: path
+        name: registry_id
+        required: true
+        schema:
+          example: 1
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RepositoriesTagsResponse'
+          description: Список репозиториев и их тегов
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_400_response'
+          description: Некорректный запрос
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_401_response'
+          description: Не авторизован
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getImage_404_response'
+          description: Не найдено
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_429_response'
+          description: Слишком много запросов
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_500_response'
+          description: Внутренняя ошибка сервера
+        "502":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/components-schemas-BaseError'
+          description: Ошибка получения списка репозиториев или тегов из реестра
+        "504":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/components-schemas-BaseError'
+          description: Превышено время ожидания ответа от реестра
+      summary: Получение списка репозиториев и их тегов
+      tags:
+      - Container Registry
+      x-codeSamples:
+      - lang: cURL
+        label: cURL
+        source: |-
+          curl -X GET \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $TIMEWEB_CLOUD_TOKEN" \
+            "https://api.timeweb.cloud/api/v1/container-registry/1/repositories/tags"
+      - lang: JavaScript
+        source: |
+          fetch('https://api.timeweb.cloud/api/v1/container-registry/1/repositories/tags', {
+              headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${TIMEWEB_CLOUD_TOKEN}`
+              }
+          });
+      - lang: Node
+        source: |
+          const axios = require('axios');
+
+          const response = await axios.get('https://api.timeweb.cloud/api/v1/container-registry/1/repositories/tags', {
+              headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': 'Bearer ' + process.env['TIMEWEB_CLOUD_TOKEN']
+              }
+          });
+      - lang: Python
+        source: |
+          import os
+          import requests
+
+          headers = {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + os.getenv('TIMEWEB_CLOUD_TOKEN', ''),
+          }
+
+          response = requests.get('https://api.timeweb.cloud/api/v1/container-registry/1/repositories/tags', headers=headers)
+      - lang: PHP
+        source: |
+          <?php
+          $ch = curl_init();
+          curl_setopt($ch, CURLOPT_URL, 'https://api.timeweb.cloud/api/v1/container-registry/1/repositories/tags');
+          curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+          curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
+          curl_setopt($ch, CURLOPT_HTTPHEADER, [
+              'Content-Type: application/json',
+              'Authorization: Bearer ' . getenv('TIMEWEB_CLOUD_TOKEN') ?? '',
+          ]);
+
+          $response = curl_exec($ch);
+
+          curl_close($ch);
+      - lang: Go
+        source: "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"log\"\n\t\"net/http\"\
+          \n\t\"os\"\n)\n\nfunc main() {\n\tclient := &http.Client{}\n\treq, err :=\
+          \ http.NewRequest(\"GET\", \"https://api.timeweb.cloud/api/v1/container-registry/1/repositories/tags\"\
+          , nil)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\treq.Header.Set(\"\
+          Content-Type\", \"application/json\")\n\treq.Header.Set(\"Authorization\"\
+          , \"Bearer \" + os.Getenv(\"TIMEWEB_CLOUD_TOKEN\"))\n\tresp, err := client.Do(req)\n\
+          \tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tdefer resp.Body.Close()\n\t\
+          bodyText, err := io.ReadAll(resp.Body)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\
+          \t}\n\tfmt.Printf(\"%s\\n\", bodyText)\n}\n"
+      - lang: Java
+        source: "import java.io.IOException;\nimport java.io.InputStream;\nimport\
+          \ java.lang.System;\nimport java.net.HttpURLConnection;\nimport java.net.URL;\n\
+          import java.util.Scanner;\n\nclass Main {\n\n\tpublic static void main(String[]\
+          \ args) throws IOException {\n\t\tURL url = new URL(\"https://api.timeweb.cloud/api/v1/container-registry/1/repositories/tags\"\
+          );\n\t\tHttpURLConnection httpConn = (HttpURLConnection) url.openConnection();\n\
+          \t\thttpConn.setRequestMethod(\"GET\");\n\n\t\thttpConn.setRequestProperty(\"\
+          Content-Type\", \"application/json\");\n\t\thttpConn.setRequestProperty(\"\
+          Authorization\", \"Bearer \" + System.getenv(\"TIMEWEB_CLOUD_TOKEN\"));\n\
+          \n\t\tInputStream responseStream = httpConn.getResponseCode() / 100 == 2\n\
+          \t\t\t\t? httpConn.getInputStream()\n\t\t\t\t: httpConn.getErrorStream();\n\
+          \t\tScanner s = new Scanner(responseStream).useDelimiter(\"\\\\A\");\n\t\
+          \tString response = s.hasNext() ? s.next() : \"\";\n\t\tSystem.out.println(response);\n\
+          \t}\n}\n"
+  /api/v1/container-registry/{registry_id}/retention-rules:
+    get:
+      description: "Чтобы получить список правил политики удаления (GC) реестра ко\
+        нтейнеров, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/retention-rules`."
+      operationId: getRegistryRetentionRules
+      parameters:
+      - description: ID реестра контейнеров
+        explode: false
+        in: path
+        name: registry_id
+        required: true
+        schema:
+          example: 1
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetentionRulesListResponse'
+          description: Список правил политики удаления
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_400_response'
+          description: Некорректный запрос
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_401_response'
+          description: Не авторизован
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getImage_404_response'
+          description: Не найдено
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_429_response'
+          description: Слишком много запросов
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_500_response'
+          description: Внутренняя ошибка сервера
+      summary: Получение правил политики удаления образов
+      tags:
+      - Container Registry
+      x-codeSamples:
+      - lang: cURL
+        label: cURL
+        source: |-
+          curl -X GET \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $TIMEWEB_CLOUD_TOKEN" \
+            "https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules"
+      - lang: JavaScript
+        source: |
+          fetch('https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules', {
+              headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${TIMEWEB_CLOUD_TOKEN}`
+              }
+          });
+      - lang: Node
+        source: |
+          const axios = require('axios');
+
+          const response = await axios.get('https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules', {
+              headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': 'Bearer ' + process.env['TIMEWEB_CLOUD_TOKEN']
+              }
+          });
+      - lang: Python
+        source: |
+          import os
+          import requests
+
+          headers = {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + os.getenv('TIMEWEB_CLOUD_TOKEN', ''),
+          }
+
+          response = requests.get('https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules', headers=headers)
+      - lang: PHP
+        source: |
+          <?php
+          $ch = curl_init();
+          curl_setopt($ch, CURLOPT_URL, 'https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules');
+          curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+          curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
+          curl_setopt($ch, CURLOPT_HTTPHEADER, [
+              'Content-Type: application/json',
+              'Authorization: Bearer ' . getenv('TIMEWEB_CLOUD_TOKEN') ?? '',
+          ]);
+
+          $response = curl_exec($ch);
+
+          curl_close($ch);
+      - lang: Go
+        source: "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"log\"\n\t\"net/http\"\
+          \n\t\"os\"\n)\n\nfunc main() {\n\tclient := &http.Client{}\n\treq, err :=\
+          \ http.NewRequest(\"GET\", \"https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules\"\
+          , nil)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\treq.Header.Set(\"\
+          Content-Type\", \"application/json\")\n\treq.Header.Set(\"Authorization\"\
+          , \"Bearer \" + os.Getenv(\"TIMEWEB_CLOUD_TOKEN\"))\n\tresp, err := client.Do(req)\n\
+          \tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tdefer resp.Body.Close()\n\t\
+          bodyText, err := io.ReadAll(resp.Body)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\
+          \t}\n\tfmt.Printf(\"%s\\n\", bodyText)\n}\n"
+      - lang: Java
+        source: "import java.io.IOException;\nimport java.io.InputStream;\nimport\
+          \ java.lang.System;\nimport java.net.HttpURLConnection;\nimport java.net.URL;\n\
+          import java.util.Scanner;\n\nclass Main {\n\n\tpublic static void main(String[]\
+          \ args) throws IOException {\n\t\tURL url = new URL(\"https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules\"\
+          );\n\t\tHttpURLConnection httpConn = (HttpURLConnection) url.openConnection();\n\
+          \t\thttpConn.setRequestMethod(\"GET\");\n\n\t\thttpConn.setRequestProperty(\"\
+          Content-Type\", \"application/json\");\n\t\thttpConn.setRequestProperty(\"\
+          Authorization\", \"Bearer \" + System.getenv(\"TIMEWEB_CLOUD_TOKEN\"));\n\
+          \n\t\tInputStream responseStream = httpConn.getResponseCode() / 100 == 2\n\
+          \t\t\t\t? httpConn.getInputStream()\n\t\t\t\t: httpConn.getErrorStream();\n\
+          \t\tScanner s = new Scanner(responseStream).useDelimiter(\"\\\\A\");\n\t\
+          \tString response = s.hasNext() ? s.next() : \"\";\n\t\tSystem.out.println(response);\n\
+          \t}\n}\n"
+    put:
+      description: "Чтобы полностью обновить правила политики удаления (GC) реестр\
+        а контейнеров, отправьте PUT-запрос на `/api/v1/container-registry/{registry_id}/retention-rules`.\
+        \ Передача пустого массива `rules: []` удаляет все правила."
+      operationId: updateRegistryRetentionRules
+      parameters:
+      - description: ID реестра контейнеров
+        explode: false
+        in: path
+        name: registry_id
+        required: true
+        schema:
+          example: 1
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRetentionRulesIn'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetentionRulesResponse'
+          description: Обновлённый список правил политики удаления
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_400_response'
+          description: Некорректный запрос
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_401_response'
+          description: Не авторизован
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getAccountStatus_403_response'
+          description: Запрещено
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getImage_404_response'
+          description: Не найдено
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/components-schemas-BaseError'
+          description: "Конфликт правил, реестр не запущен или уже выполняется син\
+            хронизация политик"
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_429_response'
+          description: Слишком много запросов
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_500_response'
+          description: Внутренняя ошибка сервера
+        "502":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/components-schemas-BaseError'
+          description: Ошибка синхронизации политик удаления
+        "504":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/components-schemas-BaseError'
+          description: Превышено время ожидания синхронизации политик удаления
+      summary: Сохранение правил политики удаления образов
+      tags:
+      - Container Registry
+      x-codeSamples:
+      - lang: cURL
+        label: cURL
+        source: |-
+          curl -X PUT \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $TIMEWEB_CLOUD_TOKEN" \
+            -d '{"rules":[{"name":"Очистка dev-образов","all_repositories":false,"repositories":["team/app"],"keep_last":5,"keep_within":"720h","protect_tags":["latest"]}]}' \
+            "https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules"
+      - lang: JavaScript
+        source: |
+          fetch('https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules', {
+              method: 'PUT',
+              headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${TIMEWEB_CLOUD_TOKEN}`
+              },
+              body: JSON.stringify({
+                  'rules': [
+                      {
+                          'name': '\u041E\u0447\u0438\u0441\u0442\u043A\u0430 dev-\u043E\u0431\u0440\u0430\u0437\u043E\u0432',
+                          'all_repositories': false,
+                          'repositories': [
+                              'team/app'
+                          ],
+                          'keep_last': 5,
+                          'keep_within': '720h',
+                          'protect_tags': [
+                              'latest'
+                          ]
+                      }
+                  ]
+              })
+          });
+      - lang: Node
+        source: |
+          const axios = require('axios');
+
+          const response = await axios.put(
+              'https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules',
+              {
+                  'rules': [
+                      {
+                          'name': '\u041E\u0447\u0438\u0441\u0442\u043A\u0430 dev-\u043E\u0431\u0440\u0430\u0437\u043E\u0432',
+                          'all_repositories': false,
+                          'repositories': [
+                              'team/app'
+                          ],
+                          'keep_last': 5,
+                          'keep_within': '720h',
+                          'protect_tags': [
+                              'latest'
+                          ]
+                      }
+                  ]
+              },
+              {
+                  headers: {
+                      'Content-Type': 'application/json',
+                      'Authorization': 'Bearer ' + process.env['TIMEWEB_CLOUD_TOKEN']
+                  }
+              }
+          );
+      - lang: Python
+        source: |
+          import os
+          import requests
+
+          headers = {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + os.getenv('TIMEWEB_CLOUD_TOKEN', ''),
+          }
+
+          json_data = {
+              'rules': [
+                  {
+                      'name': 'Очистка dev-образов',
+                      'all_repositories': False,
+                      'repositories': [
+                          'team/app',
+                      ],
+                      'keep_last': 5,
+                      'keep_within': '720h',
+                      'protect_tags': [
+                          'latest',
+                      ],
+                  },
+              ],
+          }
+
+          response = requests.put(
+              'https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules',
+              headers=headers,
+              json=json_data,
+          )
+
+          # Note: json_data will not be serialized by requests
+          # exactly as it was in the original request.
+          #data = '{"rules":[{"name":"Очистка dev-образов","all_repositories":false,"repositories":["team/app"],"keep_last":5,"keep_within":"720h","protect_tags":["latest"]}]}'.encode()
+          #response = requests.put('https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules', headers=headers, data=data)
+      - lang: PHP
+        source: |
+          <?php
+          $ch = curl_init();
+          curl_setopt($ch, CURLOPT_URL, 'https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules');
+          curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+          curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'PUT');
+          curl_setopt($ch, CURLOPT_HTTPHEADER, [
+              'Content-Type: application/json',
+              'Authorization: Bearer ' . getenv('TIMEWEB_CLOUD_TOKEN') ?? '',
+          ]);
+          curl_setopt($ch, CURLOPT_POSTFIELDS, "{\"rules\":[{\"name\":\"Очистка dev-образов\",\"all_repositories\":false,\"repositories\":[\"team/app\"],\"keep_last\":5,\"keep_within\":\"720h\",\"protect_tags\":[\"latest\"]}]}");
+
+          $response = curl_exec($ch);
+
+          curl_close($ch);
+      - lang: Go
+        source: "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"log\"\n\t\"net/http\"\
+          \n\t\"os\"\n\t\"strings\"\n)\n\nfunc main() {\n\tclient := &http.Client{}\n\
+          \tvar data = strings.NewReader(`{\"rules\":[{\"name\":\"Очистка dev-обра\
+          зов\",\"all_repositories\":false,\"repositories\":[\"team/app\"],\"keep_last\"\
+          :5,\"keep_within\":\"720h\",\"protect_tags\":[\"latest\"]}]}`)\n\treq, err\
+          \ := http.NewRequest(\"PUT\", \"https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules\"\
+          , data)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\treq.Header.Set(\"\
+          Content-Type\", \"application/json\")\n\treq.Header.Set(\"Authorization\"\
+          , \"Bearer \" + os.Getenv(\"TIMEWEB_CLOUD_TOKEN\"))\n\tresp, err := client.Do(req)\n\
+          \tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tdefer resp.Body.Close()\n\t\
+          bodyText, err := io.ReadAll(resp.Body)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\
+          \t}\n\tfmt.Printf(\"%s\\n\", bodyText)\n}\n"
+      - lang: Java
+        source: "import java.io.IOException;\nimport java.io.InputStream;\nimport\
+          \ java.io.OutputStreamWriter;\nimport java.lang.System;\nimport java.net.HttpURLConnection;\n\
+          import java.net.URL;\nimport java.util.Scanner;\n\nclass Main {\n\n\tpublic\
+          \ static void main(String[] args) throws IOException {\n\t\tURL url = new\
+          \ URL(\"https://api.timeweb.cloud/api/v1/container-registry/1/retention-rules\"\
+          );\n\t\tHttpURLConnection httpConn = (HttpURLConnection) url.openConnection();\n\
+          \t\thttpConn.setRequestMethod(\"PUT\");\n\n\t\thttpConn.setRequestProperty(\"\
+          Content-Type\", \"application/json\");\n\t\thttpConn.setRequestProperty(\"\
+          Authorization\", \"Bearer \" + System.getenv(\"TIMEWEB_CLOUD_TOKEN\"));\n\
+          \n\t\thttpConn.setDoOutput(true);\n\t\tOutputStreamWriter writer = new OutputStreamWriter(httpConn.getOutputStream());\n\
+          \t\twriter.write(\"{\\\"rules\\\":[{\\\"name\\\":\\\"Очистка dev-образов\
+          \\\",\\\"all_repositories\\\":false,\\\"repositories\\\":[\\\"team/app\\\
+          \"],\\\"keep_last\\\":5,\\\"keep_within\\\":\\\"720h\\\",\\\"protect_tags\\\
+          \":[\\\"latest\\\"]}]}\");\n\t\twriter.flush();\n\t\twriter.close();\n\t\
+          \thttpConn.getOutputStream().close();\n\n\t\tInputStream responseStream\
+          \ = httpConn.getResponseCode() / 100 == 2\n\t\t\t\t? httpConn.getInputStream()\n\
+          \t\t\t\t: httpConn.getErrorStream();\n\t\tScanner s = new Scanner(responseStream).useDelimiter(\"\
+          \\\\A\");\n\t\tString response = s.hasNext() ? s.next() : \"\";\n\t\tSystem.out.println(response);\n\
+          \t}\n}\n"
   /api/v1/routers:
     get:
       description: "Чтобы получить список роутеров, отправьте GET-запрос на `/api/v1/routers`."
@@ -90750,6 +91259,240 @@ components:
       - meta
       title: RepositoriesResponse
       type: object
+    RepositoriesTagsResponse:
+      example:
+        response_id: 00c22071-bfc1-4a6b-9d17-e2bf7ec01efe
+        meta:
+          total: 1
+        container_registry_repositories_tags:
+        - name: team/app
+          tags:
+          - latest
+          - v1.0
+      properties:
+        response_id:
+          description: ID запроса
+          title: Response Id
+          type: string
+        meta:
+          $ref: '#/components/schemas/Meta_1'
+        container_registry_repositories_tags:
+          description: Список репозиториев и их тегов
+          items:
+            $ref: '#/components/schemas/Container_Registry_Repositories_Tags_inner'
+          title: Container Registry Repositories Tags
+          type: array
+      required:
+      - container_registry_repositories_tags
+      - meta
+      title: RepositoriesTagsResponse
+      type: object
+    RetentionRulePeriod:
+      description: Срок хранения образов
+      enum:
+      - 12h
+      - 24h
+      - 72h
+      - 168h
+      - 336h
+      - 720h
+      - 2160h
+      title: RetentionRulePeriod
+      type: string
+    RetentionRuleOut:
+      properties:
+        id:
+          description: ID правила
+          type: integer
+        registry_id:
+          description: ID реестра контейнеров
+          type: integer
+        name:
+          description: Название правила
+          type: string
+        all_repositories:
+          description: Применять ко всем репозиториям
+          type: boolean
+        repositories:
+          description: Список имён репозиториев
+          items:
+            type: string
+          type: array
+        keep_last:
+          description: Количество последних сохраняемых образов
+          nullable: true
+          type: integer
+        keep_within:
+          $ref: '#/components/schemas/RetentionRulePeriod'
+        protect_tags:
+          description: "Список тегов, защищённых от удаления"
+          items:
+            type: string
+          type: array
+        created_at:
+          description: Дата и время создания правила в формате ISO8601
+          format: date-time
+          type: string
+        updated_at:
+          description: Дата и время обновления правила в формате ISO8601
+          format: date-time
+          type: string
+      required:
+      - all_repositories
+      - created_at
+      - id
+      - keep_last
+      - keep_within
+      - name
+      - protect_tags
+      - registry_id
+      - repositories
+      - updated_at
+      title: RetentionRuleOut
+      type: object
+    RetentionRulesListResponse:
+      example:
+        response_id: 00c22071-bfc1-4a6b-9d17-e2bf7ec01efe
+        meta:
+          total: 1
+        is_syncing: false
+        retention_rules:
+        - id: 1
+          registry_id: 1
+          name: Очистка dev-образов
+          all_repositories: false
+          repositories:
+          - team/app
+          keep_last: 5
+          keep_within: 720h
+          protect_tags:
+          - latest
+          created_at: 2026-12-02T12:00:00.000Z
+          updated_at: 2026-12-02T12:00:00.000Z
+      properties:
+        response_id:
+          description: ID запроса
+          title: Response Id
+          type: string
+        meta:
+          $ref: '#/components/schemas/Meta_1'
+        is_syncing:
+          description: Признак выполняющейся синхронизации политик удаления
+          title: Is Syncing
+          type: boolean
+        retention_rules:
+          description: Список правил политики удаления
+          items:
+            $ref: '#/components/schemas/RetentionRuleOut'
+          title: Retention Rules
+          type: array
+      required:
+      - is_syncing
+      - meta
+      - retention_rules
+      title: RetentionRulesListResponse
+      type: object
+    RetentionRuleIn:
+      properties:
+        id:
+          description: ID существующего правила (опускается для нового правила)
+          minimum: 1
+          type: integer
+        name:
+          description: Название правила
+          maxLength: 255
+          type: string
+        all_repositories:
+          description: Применять правило ко всем репозиториям реестра
+          type: boolean
+        repositories:
+          description: "Список имён репозиториев (пустой, если all_repositories =\
+            \ true)"
+          items:
+            maxLength: 255
+            type: string
+          maxItems: 500
+          type: array
+        keep_last:
+          description: "Количество последних образов, которые необходимо сохранить"
+          maximum: 2147483647
+          minimum: 1
+          nullable: true
+          type: integer
+        keep_within:
+          $ref: '#/components/schemas/RetentionRulePeriod'
+        protect_tags:
+          description: "Список тегов, защищённых от удаления"
+          items:
+            maxLength: 128
+            type: string
+          maxItems: 500
+          type: array
+      required:
+      - all_repositories
+      - name
+      - protect_tags
+      - repositories
+      title: RetentionRuleIn
+      type: object
+    UpdateRetentionRulesIn:
+      example:
+        rules:
+        - name: Очистка dev-образов
+          all_repositories: false
+          repositories:
+          - team/app
+          keep_last: 5
+          keep_within: 720h
+          protect_tags:
+          - latest
+      properties:
+        rules:
+          description: Полный список правил политики удаления реестра
+          items:
+            $ref: '#/components/schemas/RetentionRuleIn'
+          maxItems: 100
+          type: array
+      required:
+      - rules
+      title: UpdateRetentionRulesIn
+      type: object
+    RetentionRulesResponse:
+      example:
+        response_id: 00c22071-bfc1-4a6b-9d17-e2bf7ec01efe
+        meta:
+          total: 1
+        retention_rules:
+        - id: 1
+          registry_id: 1
+          name: Очистка dev-образов
+          all_repositories: false
+          repositories:
+          - team/app
+          keep_last: 5
+          keep_within: 720h
+          protect_tags:
+          - latest
+          created_at: 2026-12-02T12:00:00.000Z
+          updated_at: 2026-12-02T12:00:00.000Z
+      properties:
+        response_id:
+          description: ID запроса
+          title: Response Id
+          type: string
+        meta:
+          $ref: '#/components/schemas/Meta_1'
+        retention_rules:
+          description: Список правил политики удаления
+          items:
+            $ref: '#/components/schemas/RetentionRuleOut'
+          title: Retention Rules
+          type: array
+      required:
+      - meta
+      - retention_rules
+      title: RetentionRulesResponse
+      type: object
     RouterPreset:
       example:
         cost: 7
@@ -117624,6 +118367,20 @@ components:
           type: string
         tags:
           $ref: '#/components/schemas/Tags'
+      required:
+      - name
+      - tags
+      type: object
+    Container_Registry_Repositories_Tags_inner:
+      properties:
+        name:
+          description: Название репозитория
+          type: string
+        tags:
+          description: Список имён тегов
+          items:
+            type: string
+          type: array
       required:
       - name
       - tags

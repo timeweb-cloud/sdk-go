@@ -247,6 +247,7 @@ docs/ConnectTelegram.md
 docs/ContainerRegistryAPI.md
 docs/ContainerRegistryPresetsInner.md
 docs/ContainerRegistryRepositoriesInner.md
+docs/ContainerRegistryRepositoriesTagsInner.md
 docs/CreateAdmin.md
 docs/CreateAgent.md
 docs/CreateAgent201Response.md
@@ -767,6 +768,7 @@ docs/RemoveIps.md
 docs/Replica.md
 docs/ReplicaDisk.md
 docs/RepositoriesResponse.md
+docs/RepositoriesTagsResponse.md
 docs/Repository.md
 docs/ResetAiSolutionChat.md
 docs/ResetAiSolutionChat200Response.md
@@ -778,6 +780,11 @@ docs/ResourcesReadParams.md
 docs/ResourcesReadResult.md
 docs/ResourcesReadResultContentsInner.md
 docs/RestorePoint.md
+docs/RetentionRuleIn.md
+docs/RetentionRuleOut.md
+docs/RetentionRulePeriod.md
+docs/RetentionRulesListResponse.md
+docs/RetentionRulesResponse.md
 docs/RetrievalMode.md
 docs/RetrievalModeRef.md
 docs/RouterEdit.md
@@ -937,6 +944,7 @@ docs/UpdateNotificationSettingsRequestSettingsInner.md
 docs/UpdateNotificationSettingsRequestSettingsInnerChannels.md
 docs/UpdatePerson.md
 docs/UpdateProject.md
+docs/UpdateRetentionRulesIn.md
 docs/UpdateRule.md
 docs/UpdateS3Backup.md
 docs/UpdateServer.md
@@ -1176,6 +1184,7 @@ model_connect_skills.go
 model_connect_telegram.go
 model_container_registry_presets_inner.go
 model_container_registry_repositories_inner.go
+model_container_registry_repositories_tags_inner.go
 model_create_admin.go
 model_create_agent.go
 model_create_agent_201_response.go
@@ -1682,6 +1691,7 @@ model_remove_ips.go
 model_replica.go
 model_replica_disk.go
 model_repositories_response.go
+model_repositories_tags_response.go
 model_repository.go
 model_reset_ai_solution_chat.go
 model_reset_ai_solution_chat_200_response.go
@@ -1693,6 +1703,11 @@ model_resources_read_params.go
 model_resources_read_result.go
 model_resources_read_result_contents_inner.go
 model_restore_point.go
+model_retention_rule_in.go
+model_retention_rule_out.go
+model_retention_rule_period.go
+model_retention_rules_list_response.go
+model_retention_rules_response.go
 model_retrieval_mode.go
 model_retrieval_mode_ref.go
 model_router_edit.go
@@ -1847,6 +1862,7 @@ model_update_notification_settings_request_settings_inner.go
 model_update_notification_settings_request_settings_inner_channels.go
 model_update_person.go
 model_update_project.go
+model_update_retention_rules_in.go
 model_update_rule.go
 model_update_s3_backup.go
 model_update_server.go

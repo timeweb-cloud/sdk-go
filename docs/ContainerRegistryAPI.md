@@ -10,7 +10,10 @@ Method | HTTP request | Description
 [**GetRegistry**](ContainerRegistryAPI.md#GetRegistry) | **Get** /api/v1/container-registry/{registry_id} | Получение информации о реестре
 [**GetRegistryPresets**](ContainerRegistryAPI.md#GetRegistryPresets) | **Get** /api/v1/container-registry/presets | Получение списка тарифов
 [**GetRegistryRepositories**](ContainerRegistryAPI.md#GetRegistryRepositories) | **Get** /api/v1/container-registry/{registry_id}/repositories | Получение списка репозиториев
+[**GetRegistryRepositoriesTags**](ContainerRegistryAPI.md#GetRegistryRepositoriesTags) | **Get** /api/v1/container-registry/{registry_id}/repositories/tags | Получение списка репозиториев и их тегов
+[**GetRegistryRetentionRules**](ContainerRegistryAPI.md#GetRegistryRetentionRules) | **Get** /api/v1/container-registry/{registry_id}/retention-rules | Получение правил политики удаления образов
 [**UpdateRegistry**](ContainerRegistryAPI.md#UpdateRegistry) | **Patch** /api/v1/container-registry/{registry_id} | Обновление информации о реестре
+[**UpdateRegistryRetentionRules**](ContainerRegistryAPI.md#UpdateRegistryRetentionRules) | **Put** /api/v1/container-registry/{registry_id}/retention-rules | Сохранение правил политики удаления образов
 
 
 
@@ -410,6 +413,146 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetRegistryRepositoriesTags
+
+> RepositoriesTagsResponse GetRegistryRepositoriesTags(ctx, registryId).Execute()
+
+Получение списка репозиториев и их тегов
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+    registryId := int32(1) // int32 | ID реестра контейнеров
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.ContainerRegistryAPI.GetRegistryRepositoriesTags(context.Background(), registryId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ContainerRegistryAPI.GetRegistryRepositoriesTags``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetRegistryRepositoriesTags`: RepositoriesTagsResponse
+    fmt.Fprintf(os.Stdout, "Response from `ContainerRegistryAPI.GetRegistryRepositoriesTags`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**registryId** | **int32** | ID реестра контейнеров | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetRegistryRepositoriesTagsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**RepositoriesTagsResponse**](RepositoriesTagsResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetRegistryRetentionRules
+
+> RetentionRulesListResponse GetRegistryRetentionRules(ctx, registryId).Execute()
+
+Получение правил политики удаления образов
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+    registryId := int32(1) // int32 | ID реестра контейнеров
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.ContainerRegistryAPI.GetRegistryRetentionRules(context.Background(), registryId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ContainerRegistryAPI.GetRegistryRetentionRules``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetRegistryRetentionRules`: RetentionRulesListResponse
+    fmt.Fprintf(os.Stdout, "Response from `ContainerRegistryAPI.GetRegistryRetentionRules`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**registryId** | **int32** | ID реестра контейнеров | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetRegistryRetentionRulesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**RetentionRulesListResponse**](RetentionRulesListResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## UpdateRegistry
 
 > RegistryResponse UpdateRegistry(ctx, registryId).RegistryEdit(registryEdit).Execute()
@@ -467,6 +610,78 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**RegistryResponse**](RegistryResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UpdateRegistryRetentionRules
+
+> RetentionRulesResponse UpdateRegistryRetentionRules(ctx, registryId).UpdateRetentionRulesIn(updateRetentionRulesIn).Execute()
+
+Сохранение правил политики удаления образов
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+    registryId := int32(1) // int32 | ID реестра контейнеров
+    updateRetentionRulesIn := *openapiclient.NewUpdateRetentionRulesIn([]openapiclient.RetentionRuleIn{*openapiclient.NewRetentionRuleIn("Name_example", false, []string{"Repositories_example"}, []string{"ProtectTags_example"})}) // UpdateRetentionRulesIn | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.ContainerRegistryAPI.UpdateRegistryRetentionRules(context.Background(), registryId).UpdateRetentionRulesIn(updateRetentionRulesIn).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ContainerRegistryAPI.UpdateRegistryRetentionRules``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateRegistryRetentionRules`: RetentionRulesResponse
+    fmt.Fprintf(os.Stdout, "Response from `ContainerRegistryAPI.UpdateRegistryRetentionRules`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**registryId** | **int32** | ID реестра контейнеров | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateRegistryRetentionRulesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateRetentionRulesIn** | [**UpdateRetentionRulesIn**](UpdateRetentionRulesIn.md) |  | 
+
+### Return type
+
+[**RetentionRulesResponse**](RetentionRulesResponse.md)
 
 ### Authorization
 
