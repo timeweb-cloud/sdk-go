@@ -19755,6 +19755,514 @@ paths:
           \t\t\t\t: httpConn.getErrorStream();\n\t\tScanner s = new Scanner(responseStream).useDelimiter(\"\
           \\\\A\");\n\t\tString response = s.hasNext() ? s.next() : \"\";\n\t\tSystem.out.println(response);\n\
           \t}\n}\n"
+  /api/v1/container-registry/{registry_id}/gc-scans:
+    get:
+      description: "Чтобы получить пагинированный список завершённых ручных сканир\
+        ований реестра контейнеров и флаг текущего выполнения `is_running`, отправ\
+        ьте GET-запрос на `/api/v1/container-registry/{registry_id}/gc-scans`."
+      operationId: getRegistryGcScans
+      parameters:
+      - description: ID реестра контейнеров
+        explode: false
+        in: path
+        name: registry_id
+        required: true
+        schema:
+          example: 1
+          type: integer
+        style: simple
+      - description: Размер страницы
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 10
+          example: 10
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Смещение страницы
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          default: 0
+          example: 0
+          maximum: 2147483647
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GcScansListResponse'
+          description: Список завершённых сканирований и статус текущего прогона
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_400_response'
+          description: Некорректный запрос
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_401_response'
+          description: Не авторизован
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getImage_404_response'
+          description: Не найдено
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_429_response'
+          description: Слишком много запросов
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_500_response'
+          description: Внутренняя ошибка сервера
+      summary: Получение истории сканирований реестра
+      tags:
+      - Container Registry
+      x-codeSamples:
+      - lang: cURL
+        label: cURL
+        source: |-
+          curl -X GET \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $TIMEWEB_CLOUD_TOKEN" \
+            "https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans?limit=10&offset=0"
+      - lang: JavaScript
+        source: |
+          fetch('https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans?limit=10&offset=0', {
+              headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${TIMEWEB_CLOUD_TOKEN}`
+              }
+          });
+      - lang: Node
+        source: |
+          const axios = require('axios');
+
+          const response = await axios.get('https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans', {
+              params: {
+                  'limit': '10',
+                  'offset': '0'
+              },
+              headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': 'Bearer ' + process.env['TIMEWEB_CLOUD_TOKEN']
+              }
+          });
+      - lang: Python
+        source: |
+          import os
+          import requests
+
+          headers = {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + os.getenv('TIMEWEB_CLOUD_TOKEN', ''),
+          }
+
+          params = {
+              'limit': '10',
+              'offset': '0',
+          }
+
+          response = requests.get('https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans', params=params, headers=headers)
+      - lang: PHP
+        source: |
+          <?php
+          $ch = curl_init();
+          curl_setopt($ch, CURLOPT_URL, 'https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans?limit=10&offset=0');
+          curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+          curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
+          curl_setopt($ch, CURLOPT_HTTPHEADER, [
+              'Content-Type: application/json',
+              'Authorization: Bearer ' . getenv('TIMEWEB_CLOUD_TOKEN') ?? '',
+          ]);
+
+          $response = curl_exec($ch);
+
+          curl_close($ch);
+      - lang: Go
+        source: "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"log\"\n\t\"net/http\"\
+          \n\t\"os\"\n)\n\nfunc main() {\n\tclient := &http.Client{}\n\treq, err :=\
+          \ http.NewRequest(\"GET\", \"https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans?limit=10&offset=0\"\
+          , nil)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\treq.Header.Set(\"\
+          Content-Type\", \"application/json\")\n\treq.Header.Set(\"Authorization\"\
+          , \"Bearer \" + os.Getenv(\"TIMEWEB_CLOUD_TOKEN\"))\n\tresp, err := client.Do(req)\n\
+          \tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tdefer resp.Body.Close()\n\t\
+          bodyText, err := io.ReadAll(resp.Body)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\
+          \t}\n\tfmt.Printf(\"%s\\n\", bodyText)\n}\n"
+      - lang: Java
+        source: "import java.io.IOException;\nimport java.io.InputStream;\nimport\
+          \ java.lang.System;\nimport java.net.HttpURLConnection;\nimport java.net.URL;\n\
+          import java.util.Scanner;\n\nclass Main {\n\n\tpublic static void main(String[]\
+          \ args) throws IOException {\n\t\tURL url = new URL(\"https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans?limit=10&offset=0\"\
+          );\n\t\tHttpURLConnection httpConn = (HttpURLConnection) url.openConnection();\n\
+          \t\thttpConn.setRequestMethod(\"GET\");\n\n\t\thttpConn.setRequestProperty(\"\
+          Content-Type\", \"application/json\");\n\t\thttpConn.setRequestProperty(\"\
+          Authorization\", \"Bearer \" + System.getenv(\"TIMEWEB_CLOUD_TOKEN\"));\n\
+          \n\t\tInputStream responseStream = httpConn.getResponseCode() / 100 == 2\n\
+          \t\t\t\t? httpConn.getInputStream()\n\t\t\t\t: httpConn.getErrorStream();\n\
+          \t\tScanner s = new Scanner(responseStream).useDelimiter(\"\\\\A\");\n\t\
+          \tString response = s.hasNext() ? s.next() : \"\";\n\t\tSystem.out.println(response);\n\
+          \t}\n}\n"
+    post:
+      description: "Чтобы асинхронно запустить пробное (`dry-run`) сканирование ре\
+        естра без удаления образов, отправьте POST-запрос на `/api/v1/container-registry/{registry_id}/gc-scans`.\
+        \ Статус завершения можно отслеживать через GET-запрос на `/api/v1/container-registry/{registry_id}/gc-scans`\
+        \ по полю `is_running`."
+      operationId: startRegistryGcScan
+      parameters:
+      - description: ID реестра контейнеров
+        explode: false
+        in: path
+        name: registry_id
+        required: true
+        schema:
+          example: 1
+          type: integer
+        style: simple
+      responses:
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StartGcScanResponse'
+          description: Сканирование запущено
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_400_response'
+          description: Некорректный запрос
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_401_response'
+          description: Не авторизован
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getAccountStatus_403_response'
+          description: Запрещено
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getImage_404_response'
+          description: Не найдено
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/components-schemas-BaseError'
+          description: Реестр не в статусе started или сканирование уже выполняется
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_429_response'
+          description: Слишком много запросов
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_500_response'
+          description: Внутренняя ошибка сервера
+        "502":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/components-schemas-BaseError'
+          description: Ошибка запуска сканирования
+      summary: Запуск ручного сканирования реестра
+      tags:
+      - Container Registry
+      x-codeSamples:
+      - lang: cURL
+        label: cURL
+        source: |-
+          curl -X POST \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $TIMEWEB_CLOUD_TOKEN" \
+            "https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans"
+      - lang: JavaScript
+        source: |
+          fetch('https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans', {
+              method: 'POST',
+              headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${TIMEWEB_CLOUD_TOKEN}`
+              }
+          });
+      - lang: Node
+        source: |
+          const axios = require('axios');
+
+          const response = await axios.post(
+              'https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans',
+              '',
+              {
+                  headers: {
+                      'Content-Type': 'application/json',
+                      'Authorization': 'Bearer ' + process.env['TIMEWEB_CLOUD_TOKEN']
+                  }
+              }
+          );
+      - lang: Python
+        source: |
+          import os
+          import requests
+
+          headers = {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + os.getenv('TIMEWEB_CLOUD_TOKEN', ''),
+          }
+
+          response = requests.post('https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans', headers=headers)
+      - lang: PHP
+        source: |
+          <?php
+          $ch = curl_init();
+          curl_setopt($ch, CURLOPT_URL, 'https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans');
+          curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+          curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+          curl_setopt($ch, CURLOPT_HTTPHEADER, [
+              'Content-Type: application/json',
+              'Authorization: Bearer ' . getenv('TIMEWEB_CLOUD_TOKEN') ?? '',
+          ]);
+
+          $response = curl_exec($ch);
+
+          curl_close($ch);
+      - lang: Go
+        source: "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"log\"\n\t\"net/http\"\
+          \n\t\"os\"\n)\n\nfunc main() {\n\tclient := &http.Client{}\n\treq, err :=\
+          \ http.NewRequest(\"POST\", \"https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans\"\
+          , nil)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\treq.Header.Set(\"\
+          Content-Type\", \"application/json\")\n\treq.Header.Set(\"Authorization\"\
+          , \"Bearer \" + os.Getenv(\"TIMEWEB_CLOUD_TOKEN\"))\n\tresp, err := client.Do(req)\n\
+          \tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tdefer resp.Body.Close()\n\t\
+          bodyText, err := io.ReadAll(resp.Body)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\
+          \t}\n\tfmt.Printf(\"%s\\n\", bodyText)\n}\n"
+      - lang: Java
+        source: "import java.io.IOException;\nimport java.io.InputStream;\nimport\
+          \ java.lang.System;\nimport java.net.HttpURLConnection;\nimport java.net.URL;\n\
+          import java.util.Scanner;\n\nclass Main {\n\n\tpublic static void main(String[]\
+          \ args) throws IOException {\n\t\tURL url = new URL(\"https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans\"\
+          );\n\t\tHttpURLConnection httpConn = (HttpURLConnection) url.openConnection();\n\
+          \t\thttpConn.setRequestMethod(\"POST\");\n\n\t\thttpConn.setRequestProperty(\"\
+          Content-Type\", \"application/json\");\n\t\thttpConn.setRequestProperty(\"\
+          Authorization\", \"Bearer \" + System.getenv(\"TIMEWEB_CLOUD_TOKEN\"));\n\
+          \n\t\tInputStream responseStream = httpConn.getResponseCode() / 100 == 2\n\
+          \t\t\t\t? httpConn.getInputStream()\n\t\t\t\t: httpConn.getErrorStream();\n\
+          \t\tScanner s = new Scanner(responseStream).useDelimiter(\"\\\\A\");\n\t\
+          \tString response = s.hasNext() ? s.next() : \"\";\n\t\tSystem.out.println(response);\n\
+          \t}\n}\n"
+  /api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report:
+    get:
+      description: "Чтобы скачать `.txt`-отчёт по выбранному сканированию с перечн\
+        ем тегов к удалению, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report`."
+      operationId: getRegistryGcScanReport
+      parameters:
+      - description: ID реестра контейнеров
+        explode: false
+        in: path
+        name: registry_id
+        required: true
+        schema:
+          example: 1
+          type: integer
+        style: simple
+      - description: ID сканирования
+        explode: false
+        in: path
+        name: scan_id
+        required: true
+        schema:
+          example: 1
+          type: integer
+        style: simple
+      - description: Язык отчёта
+        explode: true
+        in: query
+        name: lang
+        required: false
+        schema:
+          default: RU
+          enum:
+          - RU
+          - EN
+          example: RU
+          type: string
+        style: form
+      - description: IANA-таймзона для форматирования даты в отчёте
+        explode: true
+        in: query
+        name: tz
+        required: false
+        schema:
+          default: Europe/Moscow
+          example: Europe/Moscow
+          maxLength: 100
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                format: binary
+                type: string
+          description: TXT-файл отчёта сканирования реестра
+          headers:
+            Content-Type:
+              description: MIME-тип файла
+              explode: false
+              schema:
+                example: text/plain; charset=utf-8
+                type: string
+              style: simple
+            Content-Disposition:
+              description: '`attachment` с именем файла отчёта'
+              explode: false
+              schema:
+                example: attachment; filename="b3dfb4d9-ambitious-waxwing_2026-12-07_12-00.txt"
+                type: string
+              style: simple
+            Content-Length:
+              description: Размер файла в байтах
+              explode: false
+              schema:
+                example: 420
+                type: integer
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_400_response'
+          description: Некорректный запрос
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_401_response'
+          description: Не авторизован
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getImage_404_response'
+          description: Не найдено
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_429_response'
+          description: Слишком много запросов
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_500_response'
+          description: Внутренняя ошибка сервера
+      summary: Скачивание текстового отчёта сканирования реестра
+      tags:
+      - Container Registry
+      x-codeSamples:
+      - lang: cURL
+        label: cURL
+        source: |-
+          curl -X GET \
+            -H "Authorization: Bearer $TIMEWEB_CLOUD_TOKEN" \
+            -o gc-scan-report.txt \
+            "https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans/1/report?lang=RU&tz=Europe/Moscow"
+      - lang: JavaScript
+        source: |
+          fetch('https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans/1/report?lang=RU&tz=Europe/Moscow', {
+              headers: {
+                  'Authorization': `Bearer ${TIMEWEB_CLOUD_TOKEN}`
+              }
+          });
+      - lang: Node
+        source: |
+          const axios = require('axios');
+
+          const response = await axios.get('https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans/1/report?lang=RU&tz=Europe/Moscow', {
+              headers: {
+                  'Authorization': 'Bearer ' + process.env['TIMEWEB_CLOUD_TOKEN']
+              }
+          });
+      - lang: Python
+        source: |
+          import os
+          import requests
+
+          headers = {
+              'Authorization': 'Bearer ' + os.getenv('TIMEWEB_CLOUD_TOKEN', ''),
+          }
+
+          response = requests.get(
+              'https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans/1/report?lang=RU&tz=Europe/Moscow',
+              headers=headers,
+          )
+
+          with open('gc-scan-report.txt', 'wb') as f:
+              f.write(response.content)
+      - lang: PHP
+        source: |
+          <?php
+          $ch = curl_init();
+          curl_setopt($ch, CURLOPT_URL, 'https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans/1/report?lang=RU&tz=Europe/Moscow');
+          curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+          curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
+          curl_setopt($ch, CURLOPT_HTTPHEADER, [
+              'Authorization: Bearer ' . getenv('TIMEWEB_CLOUD_TOKEN') ?? '',
+          ]);
+
+          $response = curl_exec($ch);
+
+          curl_close($ch);
+      - lang: Go
+        source: "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"log\"\n\t\"net/http\"\
+          \n\t\"os\"\n)\n\nfunc main() {\n\tclient := &http.Client{}\n\treq, err :=\
+          \ http.NewRequest(\"GET\", \"https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans/1/report?lang=RU&tz=Europe/Moscow\"\
+          , nil)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\treq.Header.Set(\"\
+          Authorization\", \"Bearer \" + os.Getenv(\"TIMEWEB_CLOUD_TOKEN\"))\n\tresp,\
+          \ err := client.Do(req)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\t\
+          defer resp.Body.Close()\n\tbodyText, err := io.ReadAll(resp.Body)\n\tif\
+          \ err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tfmt.Printf(\"%s\\n\", bodyText)\n\
+          }\n"
+      - lang: Java
+        source: "import java.io.IOException;\nimport java.io.InputStream;\nimport\
+          \ java.lang.System;\nimport java.net.HttpURLConnection;\nimport java.net.URL;\n\
+          import java.util.Scanner;\n\nclass Main {\n\n\tpublic static void main(String[]\
+          \ args) throws IOException {\n\t\tURL url = new URL(\"https://api.timeweb.cloud/api/v1/container-registry/1/gc-scans/1/report?lang=RU&tz=Europe/Moscow\"\
+          );\n\t\tHttpURLConnection httpConn = (HttpURLConnection) url.openConnection();\n\
+          \t\thttpConn.setRequestMethod(\"GET\");\n\n\t\thttpConn.setRequestProperty(\"\
+          Authorization\", \"Bearer \" + System.getenv(\"TIMEWEB_CLOUD_TOKEN\"));\n\
+          \n\t\tInputStream responseStream = httpConn.getResponseCode() / 100 == 2\n\
+          \t\t\t\t? httpConn.getInputStream()\n\t\t\t\t: httpConn.getErrorStream();\n\
+          \t\tScanner s = new Scanner(responseStream).useDelimiter(\"\\\\A\");\n\t\
+          \tString response = s.hasNext() ? s.next() : \"\";\n\t\tSystem.out.println(response);\n\
+          \t}\n}\n"
   /api/v1/routers:
     get:
       description: "Чтобы получить список роутеров, отправьте GET-запрос на `/api/v1/routers`."
@@ -91493,6 +92001,69 @@ components:
       - retention_rules
       title: RetentionRulesResponse
       type: object
+    GcScanOut:
+      properties:
+        id:
+          description: ID сканирования
+          type: integer
+        ran_at:
+          description: Дата и время запуска сканирования в формате ISO8601
+          format: date-time
+          type: string
+      required:
+      - id
+      - ran_at
+      title: GcScanOut
+      type: object
+    GcScansListResponse:
+      example:
+        response_id: 00c22071-bfc1-4a6b-9d17-e2bf7ec01efe
+        meta:
+          total: 1
+        is_running: false
+        gc_scans:
+        - id: 1
+          ran_at: 2026-12-07T09:00:00.000Z
+      properties:
+        response_id:
+          description: ID запроса
+          title: Response Id
+          type: string
+        meta:
+          $ref: '#/components/schemas/Meta_2'
+        is_running:
+          description: Признак выполняющегося в данный момент сканирования реестра
+          title: Is Running
+          type: boolean
+        gc_scans:
+          description: Список завершённых ручных сканирований реестра
+          items:
+            $ref: '#/components/schemas/GcScanOut'
+          title: GC Scans
+          type: array
+      required:
+      - gc_scans
+      - is_running
+      - meta
+      title: GcScansListResponse
+      type: object
+    StartGcScanResponse:
+      example:
+        response_id: 00c22071-bfc1-4a6b-9d17-e2bf7ec01efe
+        is_running: true
+      properties:
+        response_id:
+          description: ID запроса
+          title: Response Id
+          type: string
+        is_running:
+          description: Признак выполняющегося сканирования реестра
+          title: Is Running
+          type: boolean
+      required:
+      - is_running
+      title: StartGcScanResponse
+      type: object
     RouterPreset:
       example:
         cost: 7
@@ -118384,6 +118955,16 @@ components:
       required:
       - name
       - tags
+      type: object
+    Meta_2:
+      properties:
+        total:
+          description: Общее число завершённых сканирований
+          title: Total
+          type: integer
+      required:
+      - total
+      title: Meta
       type: object
     RouterNetworkMeta_dhcp:
       description: DHCP

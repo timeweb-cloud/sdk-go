@@ -449,6 +449,8 @@ docs/ForwardingOutgoingIsDisabled.md
 docs/ForwardingOutgoingIsEnabled.md
 docs/Frameworks.md
 docs/Free.md
+docs/GcScanOut.md
+docs/GcScansListResponse.md
 docs/GetAccountStatus200Response.md
 docs/GetAccountStatus403Response.md
 docs/GetAgentBotMaxBots200Response.md
@@ -690,6 +692,7 @@ docs/MailboxesBatchV2.md
 docs/MasterPresetOutApi.md
 docs/Meta.md
 docs/Meta1.md
+docs/Meta2.md
 docs/Model.md
 docs/ModelBatch.md
 docs/ModelParamInfo.md
@@ -859,6 +862,7 @@ docs/SpamProtectionIsDisabled.md
 docs/SpamProtectionIsEnabled.md
 docs/SshKey.md
 docs/SshKeyUsedByInner.md
+docs/StartGcScanResponse.md
 docs/StaticRouteIn.md
 docs/StaticRouteOut.md
 docs/StaticRouteResponse.md
@@ -1381,6 +1385,8 @@ model_forwarding_outgoing_is_disabled.go
 model_forwarding_outgoing_is_enabled.go
 model_frameworks.go
 model_free.go
+model_gc_scan_out.go
+model_gc_scans_list_response.go
 model_get_account_status_200_response.go
 model_get_account_status_403_response.go
 model_get_agent_bot_max_bots_200_response.go
@@ -1616,6 +1622,7 @@ model_mailboxes_batch_v2.go
 model_master_preset_out_api.go
 model_meta.go
 model_meta_1.go
+model_meta_2.go
 model_model.go
 model_model_batch.go
 model_model_param_info.go
@@ -1778,6 +1785,7 @@ model_spam_protection_is_disabled.go
 model_spam_protection_is_enabled.go
 model_ssh_key.go
 model_ssh_key_used_by_inner.go
+model_start_gc_scan_response.go
 model_static_route_in.go
 model_static_route_out.go
 model_static_route_response.go

@@ -73,6 +73,35 @@ func Test_openapi_ContainerRegistryAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ContainerRegistryAPIService GetRegistryGcScanReport", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var registryId int32
+		var scanId int32
+
+		resp, httpRes, err := apiClient.ContainerRegistryAPI.GetRegistryGcScanReport(context.Background(), registryId, scanId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ContainerRegistryAPIService GetRegistryGcScans", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var registryId int32
+
+		resp, httpRes, err := apiClient.ContainerRegistryAPI.GetRegistryGcScans(context.Background(), registryId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ContainerRegistryAPIService GetRegistryPresets", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -120,6 +149,20 @@ func Test_openapi_ContainerRegistryAPIService(t *testing.T) {
 		var registryId int32
 
 		resp, httpRes, err := apiClient.ContainerRegistryAPI.GetRegistryRetentionRules(context.Background(), registryId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ContainerRegistryAPIService StartRegistryGcScan", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var registryId int32
+
+		resp, httpRes, err := apiClient.ContainerRegistryAPI.StartRegistryGcScan(context.Background(), registryId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

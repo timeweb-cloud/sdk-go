@@ -415,10 +415,13 @@ Class | Method | HTTP request | Description
 *ContainerRegistryAPI* | [**DeleteRegistry**](docs/ContainerRegistryAPI.md#deleteregistry) | **Delete** /api/v1/container-registry/{registry_id} | Удаление реестра
 *ContainerRegistryAPI* | [**GetRegistries**](docs/ContainerRegistryAPI.md#getregistries) | **Get** /api/v1/container-registry | Получение списка реестров контейнеров
 *ContainerRegistryAPI* | [**GetRegistry**](docs/ContainerRegistryAPI.md#getregistry) | **Get** /api/v1/container-registry/{registry_id} | Получение информации о реестре
+*ContainerRegistryAPI* | [**GetRegistryGcScanReport**](docs/ContainerRegistryAPI.md#getregistrygcscanreport) | **Get** /api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report | Скачивание текстового отчёта сканирования реестра
+*ContainerRegistryAPI* | [**GetRegistryGcScans**](docs/ContainerRegistryAPI.md#getregistrygcscans) | **Get** /api/v1/container-registry/{registry_id}/gc-scans | Получение истории сканирований реестра
 *ContainerRegistryAPI* | [**GetRegistryPresets**](docs/ContainerRegistryAPI.md#getregistrypresets) | **Get** /api/v1/container-registry/presets | Получение списка тарифов
 *ContainerRegistryAPI* | [**GetRegistryRepositories**](docs/ContainerRegistryAPI.md#getregistryrepositories) | **Get** /api/v1/container-registry/{registry_id}/repositories | Получение списка репозиториев
 *ContainerRegistryAPI* | [**GetRegistryRepositoriesTags**](docs/ContainerRegistryAPI.md#getregistryrepositoriestags) | **Get** /api/v1/container-registry/{registry_id}/repositories/tags | Получение списка репозиториев и их тегов
 *ContainerRegistryAPI* | [**GetRegistryRetentionRules**](docs/ContainerRegistryAPI.md#getregistryretentionrules) | **Get** /api/v1/container-registry/{registry_id}/retention-rules | Получение правил политики удаления образов
+*ContainerRegistryAPI* | [**StartRegistryGcScan**](docs/ContainerRegistryAPI.md#startregistrygcscan) | **Post** /api/v1/container-registry/{registry_id}/gc-scans | Запуск ручного сканирования реестра
 *ContainerRegistryAPI* | [**UpdateRegistry**](docs/ContainerRegistryAPI.md#updateregistry) | **Patch** /api/v1/container-registry/{registry_id} | Обновление информации о реестре
 *ContainerRegistryAPI* | [**UpdateRegistryRetentionRules**](docs/ContainerRegistryAPI.md#updateregistryretentionrules) | **Put** /api/v1/container-registry/{registry_id}/retention-rules | Сохранение правил политики удаления образов
 *DatabasesAPI* | [**CreateDatabaseBackup**](docs/DatabasesAPI.md#createdatabasebackup) | **Post** /api/v1/dbs/{db_id}/backups | Создание бэкапа базы данных
@@ -1139,6 +1142,8 @@ Class | Method | HTTP request | Description
  - [ForwardingOutgoingIsEnabled](docs/ForwardingOutgoingIsEnabled.md)
  - [Frameworks](docs/Frameworks.md)
  - [Free](docs/Free.md)
+ - [GcScanOut](docs/GcScanOut.md)
+ - [GcScansListResponse](docs/GcScansListResponse.md)
  - [GetAccountStatus200Response](docs/GetAccountStatus200Response.md)
  - [GetAccountStatus403Response](docs/GetAccountStatus403Response.md)
  - [GetAgentBotMaxBots200Response](docs/GetAgentBotMaxBots200Response.md)
@@ -1374,6 +1379,7 @@ Class | Method | HTTP request | Description
  - [MasterPresetOutApi](docs/MasterPresetOutApi.md)
  - [Meta](docs/Meta.md)
  - [Meta1](docs/Meta1.md)
+ - [Meta2](docs/Meta2.md)
  - [Model](docs/Model.md)
  - [ModelBatch](docs/ModelBatch.md)
  - [ModelParamInfo](docs/ModelParamInfo.md)
@@ -1536,6 +1542,7 @@ Class | Method | HTTP request | Description
  - [SpamProtectionIsEnabled](docs/SpamProtectionIsEnabled.md)
  - [SshKey](docs/SshKey.md)
  - [SshKeyUsedByInner](docs/SshKeyUsedByInner.md)
+ - [StartGcScanResponse](docs/StartGcScanResponse.md)
  - [StaticRouteIn](docs/StaticRouteIn.md)
  - [StaticRouteOut](docs/StaticRouteOut.md)
  - [StaticRouteResponse](docs/StaticRouteResponse.md)
